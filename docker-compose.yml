@@ -1,0 +1,38 @@
+name: lab6-secure
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: secdemo
+      MYSQL_ROOT_HOST: localhost
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Run bash scripts/init_env.sh}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Run bash scripts/init_env.sh}
+    command: ["--local-infile=0"]
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+      - lab6_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "test \"$$(cat /proc/1/comm)\" = mysqld && MYSQL_PWD=\"$$MYSQL_ROOT_PASSWORD\" mysql -uroot secdemo -e 'SELECT 1 FROM students LIMIT 1' >/dev/null"]
+      interval: 5s
+      timeout: 3s
+      start_period: 30s
+      retries: 20
+
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8081}:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: secdemo
+      DB_USER: app_sec
+      DB_PASS: ${APP_DB_PASSWORD:?Run bash scripts/init_env.sh}
+    volumes:
+      - lab6_uploads:/var/www/storage
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  lab6_data:
+  lab6_uploads:
