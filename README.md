@@ -26,6 +26,16 @@ bash scripts/audit.sh
 
 Механізми захисту наведено в [таблиці T1–T12](docs/security-review.md). Зупинка стенда — `docker compose stop`.
 
+### Перевірка валідації
+
+На запущеному стенді виконайте:
+
+```bash
+docker compose exec -T web php < LR6_validation_tests.php
+```
+
+Скрипт перевіряє 13 випадків серверної валідації без підключення до MySQL. Якщо PHP встановлено локально, скрипт також запускається з кореня репозиторію командою `php LR6_validation_tests.php`.
+
 ## Звіт
 
 [Звіт з лабораторної роботи № 6 (DOCX)](docs/Mazeina_KI251_Zvit_BD_LR6_utochneno.docx)
