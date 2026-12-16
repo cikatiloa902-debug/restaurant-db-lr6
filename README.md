@@ -39,3 +39,7 @@ docker compose exec -T web php < LR6_validation_tests.php
 ## Звіт
 
 [Звіт з лабораторної роботи № 6 (DOCX)](docs/Mazeina_KI251_Zvit_BD_LR6_utochneno.docx)
+
+[Матеріали перевірки (ZIP)](docs/Mazeina_KI251_BD_LR6_Materialy.zip)
+
+Розділ 6.22 містить ручне порівняння входу (T1) й пошуку (T2) на портах 8082 і 8081. У ZIP є чотири ілюстрації, журнали перевірок і звіти ZAP. Повноекранні оригінали надано окремо в пакеті для викладача.
